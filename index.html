@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css" />
+    <script src="script.js"></script>
+
+<title>Calcul du dossier de retraite- CNR</title>
+</head>
+<body>
+
+<h1>ملف التقاعد - CNR</h1>
+
+<div class="container">
+
+<!-- IDENTITE -->
+<div class="section-title">1. Employee Identity / هوية الموظف</div>
+<label>رقم الملف / Numéro du dossier:</label>
+<input type="number" id="numDoss">
+
+<label>اللقب / Nom:</label>
+<input type="text" id="nom">
+
+<label>الاسم / Prénom:</label>
+<input type="text" id="prenom">
+
+<label>الجنس / Sexe:</label>
+<select id="sexe">
+    <option value="H">رجل / Homme</option>
+    <option value="F">امرأة / Femme</option>
+</select>
+
+<label>تاريخ الميلاد / Date de naissance:</label>
+<input type="date" id="dateN">
+
+<!-- ACTIVITE -->
+<div class="section-title">2. مدة النشاط / Durée de service</div>
+<label>عدد سنوات العمل / Années de travail:</label>
+<input type="number" id="years" min="0">
+
+<!-- SPMM -->
+<div class="section-title">3. SPMM (متوسط 5 سنوات / Moyenne 5 ans)</div>
+<input type="number" id="y1" placeholder="متوسط السنة 1 / Année 1">
+<input type="number" id="y2" placeholder="متوسط السنة 2 / Année 2">
+<input type="number" id="y3" placeholder="متوسط السنة 3 / Année 3">
+<input type="number" id="y4" placeholder="متوسط السنة 4 / Année 4">
+<input type="number" id="y5" placeholder="متوسط السنة 5 / Année 5">
+
+<!-- CONJOINT -->
+<div class="section-title">4. معلومات إضافية / Informations supplémentaires</div>
+<label>هل الزوج/الزوجة في عهده؟ / Conjoint à charge?</label>
+<select id="conjoint">
+    <option value="O">نعم / Oui</option>
+    <option value="N">لا / Non</option>
+</select>
+
+<button onclick="calcul()">حساب التقاعد وعرض الإشعار / Calculer et afficher</button>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notifDisplay">
+    <div class="notif-title">📄 إشعار التقاعد / Avis de retraite</div>
+    <div class="row"><span>الاسم الكامل / Nom complet:</span> <span id="outName"></span></div>
+    <div class="row"><span>العمر / Age:</span> <span id="outAge"></span></div>
+    <div class="row"><span>سنوات العمل / Années de travail:</span> <span id="outYears"></span></div>
+    <div class="row"><span>القرار / Décision:</span> <span id="outDecision"></span></div>
+    <div class="row"><span>النسبة / Taux:</span> <span id="outTaux"></span></div>
+    <div class="row"><span>SPMM:</span> <span id="outSPMM"></span></div>
+    <div class="row"><span>Avantage Principal (AP):</span> <span id="outAP"></span></div>
+    <div class="row"><span>Retenue AS:</span> <span id="outAS"></span></div>
+    <div class="row"><span>Retenue IRG:</span> <span id="outIRG"></span></div>
+    <div class="row"><span>Majoration:</span> <span id="outMaj"></span></div>
+    <div class="row"><span>Net à payer:</span> <span id="outNet"></span></div>
+</div>
+
+<button onclick="printPaper()">طباعة بيان التقاعد / Imprimer</button>
+<!-- PRINT AREA -->
+<div id="printArea">
+    <div class="notification" id="printNotif">
+        <div class="notif-title">📄 Relevé de Calcul - CNR</div>
+        <div class="row"><span>رقم الملف / Numéro:</span> <span id="r_num"></span></div>
+        <div class="row"><span>الاسم واللقب / Nom et Prénom:</span> <span id="r_name"></span></div>
+        <div class="row"><span>تاريخ الميلاد / Date de naissance:</span> <span id="r_birth"></span></div>
+        <div class="row"><span>الجنس / Sexe:</span> <span id="r_sex"></span></div>
+        <div class="row"><span>سنوات العمل / Années de travail:</span> <span id="r_years"></span></div>
+        <hr>
+        <div class="row"><span>SPMM:</span> <span id="r_spmm"></span> DA</div>
+        <div class="row"><span>Avantage Principal (AP):</span> <span id="r_ap"></span> DA</div>
+        <div class="row"><span>Retenue AS:</span> <span id="r_as"></span> DA</div>
+        <div class="row"><span>Retenue IRG:</span> <span id="r_irg"></span> DA</div>
+        <div class="row"><span>Majoration:</span> <span id="r_maj"></span> DA</div>
+        <h3>Net à payer / Net à payer: <span id="r_net"></span> DA</h3>
+    </div>
+</div>
+
+
+</div>

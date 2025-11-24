@@ -1,0 +1,91 @@
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #eef1f5;
+    margin: 0;
+    padding: 30px;
+}
+h1 {
+    text-align: center;
+    background: #0d6cbe;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+.container {
+    max-width: 900px;
+    margin: 25px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+}
+.section-title {
+    background: #005baa;
+    color: white;
+    padding: 8px;
+    margin-top: 25px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+label {
+    font-weight: bold;
+}
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 18px 0;
+    border-radius: 5px;
+    border: 1px solid #aaa;
+    font-size: 15px;
+}
+button {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    background: #00984a;
+    color: white;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+button:hover { background: #007b3a; }
+
+.notification {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f5faff;
+    border: 1px solid #b5d7ff;
+    border-radius: 8px;
+    display: none;
+}
+.notif-title {
+    background: #005baa;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.row { margin: 8px 0; }
+.row span { font-weight: bold; color: #005baa; }
+
+/* ----------- PRINT PAGE ----------- */
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+
+    #printArea, #printArea * {
+        visibility: visible !important;
+    }
+
+    #printArea {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        background: white !important;
+    }
+}
